@@ -1,227 +1,68 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11100f">
-<meta name="description" content="NEXO PRO — Wakanda Global Empire. Administración de negocios, catálogos, ventas y préstamos.">
-<link rel="manifest" href="manifest.json">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><link rel="manifest" href="manifest.json">
 <title>NEXO PRO | WAKANDA GLOBAL EMPIRE</title>
 <style>
-:root{--bg:#0e0e0f;--panel:#19191a;--panel2:#222222;--gold:#c7a66a;--gold2:#80683f;--text:#f5f0e7;--muted:#aaa39a;--line:#3b3327;--purple:#392c40;--red:#c66a62;--green:#80a987;--radius:16px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211e1a 0,#0e0e0f 48%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:#101011f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1100px)/2));display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}.brandmark{width:43px;height:43px;border:1px solid var(--gold2);border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#29251e,#111);color:var(--gold);font-size:22px}.brandname{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:17px}.brandtag{font-size:9px;letter-spacing:2px;color:var(--muted)}
-.header-spacer{flex:1}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:11px}
-main{max-width:1100px;margin:auto;padding:20px 16px 60px}.view{display:none}.view.active{display:block}
-h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:26px;color:var(--gold)}h2{font-size:21px;color:var(--gold)}h3{font-size:16px;color:var(--text)}
-p{color:var(--muted);margin:5px 0 14px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
-.hero{border:1px solid var(--gold2);border-radius:22px;padding:24px;background:linear-gradient(130deg,#24211c,#151516 62%,#211a25);position:relative;overflow:hidden;margin-bottom:20px}
-.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #80683f33;border-radius:50%;right:-70px;top:-75px;box-shadow:0 0 0 18px #80683f0d,0 0 0 38px #80683f08}
-.hero h1{font-size:28px;letter-spacing:2px;margin:8px 0}.hero p{max-width:560px;margin:0}
-.panther{width:56px;height:56px;border:1px solid var(--gold2);border-radius:18px;display:grid;place-items:center;color:var(--gold);font-size:28px;background:#100f0e}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:linear-gradient(145deg,#202021,#171718);border:1px solid var(--line);border-radius:var(--radius);padding:15px;min-width:0}
-.business-card{min-height:132px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.15s}
-.business-card:active{transform:scale(.985)}.business-icon{width:45px;height:45px;border-radius:13px;background:#2a251d;border:1px solid var(--gold2);display:grid;place-items:center;color:var(--gold);font-size:23px;overflow:hidden}.business-icon img{width:100%;height:100%;object-fit:cover}
-.business-card strong{display:block;color:var(--gold);font-size:15px;margin-top:12px}.business-card small{color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:1px solid var(--gold2);background:linear-gradient(135deg,#d0b477,#a9874d);color:#17130c;font-weight:750;border-radius:10px;padding:10px 14px}.btn.secondary{background:#242424;color:var(--text);border-color:#514633}.btn.ghost{background:transparent;color:var(--gold)}.btn.danger{background:#39201e;color:#f1b5ad;border-color:#70403b}.btn.small{padding:7px 10px;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.stat{background:#1a1a1b;border:1px solid var(--line);border-radius:14px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--gold);font-size:21px;margin-top:4px;overflow-wrap:anywhere}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}.section-head h2{margin:0}
-label{display:block;color:var(--gold);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;background:#101011;border:1px solid #514633;border-radius:9px;padding:11px 12px;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:75px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr;gap:4px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.toolbar input{flex:1;min-width:150px}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.thumb{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#282522;border:1px solid var(--line);flex:none}.item-main{flex:1;min-width:0}.item-main b{display:block;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.gold{color:var(--gold)}.amount{font-weight:800;color:var(--gold)}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:10px;color:var(--muted);margin:3px 3px 0 0}.tag.good{color:#a8d4ad;border-color:#42654a}.tag.warn{color:#e7c987;border-color:#705c32}.tag.bad{color:#e6a39b;border-color:#70403b}
-.empty{text-align:center;color:var(--muted);padding:24px 10px;border:1px dashed var(--line);border-radius:12px}
-.hidden{display:none!important}.backline{display:flex;align-items:center;gap:10px;margin-bottom:15px}.backline button{flex:none}
-.notice{border-left:3px solid var(--gold);background:#211e19;padding:11px 13px;border-radius:0 9px 9px 0;color:var(--muted);font-size:12px;margin:12px 0}
-.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--gold)}
-dialog{border:1px solid var(--gold2);border-radius:18px;background:#1b1b1c;color:var(--text);width:min(94vw,520px);max-height:90vh;padding:20px}dialog::backdrop{background:#000b}
-footer{text-align:center;color:#706858;font-size:10px;letter-spacing:1px;padding:30px 0}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.form-grid.two{grid-template-columns:1fr 1fr}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media print{header,.no-print,button{display:none!important}body{background:white;color:#111}.card,.hero{background:white;color:#111;border:1px solid #aaa}h1,h2,h3,.gold,.amount{color:#222}p,.muted{color:#444}main{max-width:none;padding:0}}
-</style>
-</head>
+:root{--bg:#080808;--panel:#15120e;--gold:#c99a35;--gold2:#f2d27b;--muted:#b9ad98;--line:#59421d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#21182a 0,#090909 42%);color:#f7f1e7;font-family:Arial,sans-serif}
+header{padding:18px 16px 12px;border-bottom:1px solid #49371c;display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
+h1{font-size:23px;letter-spacing:2px;margin:0;color:var(--gold2)}header small{color:#c9bda8;letter-spacing:2px}
+main{max-width:1000px;margin:auto;padding:16px}
+.hero{width:100%;height:180px;object-fit:cover;object-position:center 26%;border:1px solid var(--gold);border-radius:16px;margin-bottom:18px}
+h2{font-size:17px;letter-spacing:2px;color:var(--gold2);margin:12px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.biz{padding:0;background:#111;border:1px solid #8d6726;border-radius:13px;overflow:hidden;color:white;text-align:left;cursor:pointer;box-shadow:0 4px 18px #000}
+.biz img{width:100%;height:130px;object-fit:cover;display:block}.biz span{display:block;padding:11px 10px;color:var(--gold2);font-weight:bold;letter-spacing:1px}
+.panel{background:linear-gradient(145deg,#1b1711,#0c0c0c);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:18px}
+button,.btn{background:linear-gradient(120deg,#a8781e,#f0d17a);color:#17110a;border:0;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;background:#090909;border:1px solid #66502c;border-radius:8px;color:white}
+label{color:var(--muted);font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{padding:10px;border-bottom:1px solid #3a2b17;display:flex;justify-content:space-between;gap:10px}
+.muted{color:var(--muted);font-size:13px}.hidden{display:none}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+a{color:var(--gold2)}footer{padding:24px;text-align:center;color:#8d806d;font-size:12px}
+</style></head>
 <body>
-<header>
- <div class="brand">
-  <div class="brandmark"><img src="panther-emblem.png" alt="Emblema de pantera NEXO PRO" style="width:100%;height:100%;object-fit:cover;border-radius:12px"></div>
-  <div><div class="brandname">NEXO PRO</div><div class="brandtag">WAKANDA GLOBAL EMPIRE</div></div>
- </div>
- <div class="header-spacer"></div><span class="pill" id="saveState">DATOS EN ESTE DISPOSITIVO</span>
-</header>
+<header><img class="logo" src="assets/pantera-hero.jpg" alt="Emblema pantera"><div><h1>NEXO PRO</h1><small>WAKANDA GLOBAL EMPIRE</small></div></header>
 <main>
-<section id="dashboard" class="view active">
- <div class="hero">
-  <div class="panther" style="width:112px;height:112px;padding:0;overflow:hidden;border-radius:22px"><img src="panther-emblem.png" alt="Pantera negra NEXO PRO" style="width:100%;height:100%;object-fit:cover"></div><div class="eyebrow" style="margin-top:12px">Centro de operaciones</div>
-  <h1>MIS NEGOCIOS</h1><p>Administra tus negocios, clientes, ventas, préstamos y movimientos desde un solo lugar.</p>
- </div>
- <div class="stats">
-  <div class="stat"><span>Ventas registradas</span><b id="dashSales">$0.00</b></div>
-  <div class="stat"><span>Saldo por cobrar</span><b id="dashReceivable">$0.00</b></div>
-  <div class="stat"><span>Gastos registrados</span><b id="dashExpenses">$0.00</b></div>
-  <div class="stat"><span>Productos activos</span><b id="dashProducts">0</b></div>
- </div>
- <div class="section-head"><h2>Mis módulos</h2><button class="btn small" onclick="openCategoryDialog()">+ Nuevo negocio</button></div>
- <div id="businessGrid" class="grid"></div>
- <div class="actions"><button class="btn" onclick="showView('catalog')">Ver catálogo general</button><button class="btn secondary" onclick="showView('reports')">Informes</button></div>
- <div class="section-head"><h2>Administración</h2></div>
- <div class="grid three">
-  <button class="card business-card" onclick="showView('customers')"><span class="business-icon">♙</span><strong>Clientes</strong><small>Directorio y contactos</small></button>
-  <button class="card business-card" onclick="showView('sales')"><span class="business-icon">▤</span><strong>Ventas y pedidos</strong><small>Registro y seguimiento</small></button>
-  <button class="card business-card" onclick="showView('loans')"><span class="business-icon">$</span><strong>Préstamos</strong><small>Capital, abonos y saldos</small></button>
-  <button class="card business-card" onclick="showView('expenses')"><span class="business-icon">−</span><strong>Gastos</strong><small>Control de egresos</small></button>
-  <button class="card business-card" onclick="showView('reports')"><span class="business-icon">▥</span><strong>Informes</strong><small>Resumen del negocio</small></button>
-  <button class="card business-card" onclick="showView('settings')"><span class="business-icon">⚙</span><strong>Configuración</strong><small>Respaldo y ajustes</small></button>
- </div>
+<img class="hero" src="assets/pantera-hero.jpg" alt="Pantera NEXO PRO">
+<section id="home">
+<div class="topline"><h2>MIS NEGOCIOS</h2><button onclick="newBusiness()">+ Agregar negocio</button></div>
+<div class="grid" id="businessGrid"></div>
+<div class="panel"><h2>CATÁLOGO GENERAL</h2><p class="muted">Consulta los productos de todos tus negocios desde un solo lugar.</p><button onclick="showAll()">Ver catálogo completo</button></div>
 </section>
-
-<section id="business" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button><span class="eyebrow">Módulo de negocio</span></div>
- <h1 id="businessTitle">Negocio</h1><p id="businessDescription">Catálogo y operaciones independientes.</p>
- <div class="stats">
-  <div class="stat"><span>Productos</span><b id="bizProducts">0</b></div><div class="stat"><span>Pedidos</span><b id="bizOrders">0</b></div><div class="stat"><span>Ventas</span><b id="bizSales">$0.00</b></div><div class="stat"><span>Stock bajo</span><b id="bizLow">0</b></div>
- </div>
- <div class="actions no-print">
-  <button class="btn" onclick="showBizTab('products')">Catálogo</button><button class="btn secondary" onclick="showBizTab('orders')">Pedidos</button><button class="btn secondary" onclick="showBizTab('edit')">Editar módulo</button><button class="btn ghost" onclick="shareBusinessCatalog()">Compartir catálogo</button>
- </div>
- <div id="bizProductsTab">
-  <div class="section-head"><h2>Productos</h2><button class="btn small no-print" onclick="openProductDialog()">+ Agregar</button></div>
-  <div class="toolbar no-print"><input id="productSearch" placeholder="Buscar producto..." oninput="renderBizProducts()"><select id="productSort" onchange="renderBizProducts()"><option value="name">Nombre A-Z</option><option value="price">Precio menor</option><option value="stock">Existencias</option></select></div>
-  <div id="bizProductList" class="card"></div>
- </div>
- <div id="bizOrdersTab" class="hidden">
-  <div class="section-head"><h2>Pedidos de este negocio</h2><button class="btn small no-print" onclick="openOrderDialog(activeBusiness)">+ Pedido</button></div><div id="bizOrderList" class="card"></div>
- </div>
- <div id="bizEditTab" class="hidden card">
-  <h2>Editar negocio</h2><label>Nombre</label><input id="editBizName"><label>Imagen de presentación</label><input id="editBizImage" type="file" accept="image/*"><div class="actions"><button class="btn" onclick="saveBusinessEdit()">Guardar cambios</button><button class="btn danger" onclick="deleteBusiness()">Eliminar negocio</button></div>
- </div>
+<section id="detail" class="hidden">
+<div class="topline"><h2 id="businessTitle"></h2><button onclick="goHome()">Volver</button></div>
+<div class="panel">
+<h2>Agregar producto</h2>
+<label>Nombre</label><input id="pname" placeholder="Nombre del producto">
+<div class="row"><div><label>Precio de venta ($)</label><input id="pprice" type="number" min="0" step=".01"></div><div><label>Existencia</label><input id="pstock" type="number" min="0" step="1"></div></div>
+<label>Descripción</label><textarea id="pdesc" rows="2" placeholder="Detalles del producto"></textarea>
+<label>Fotografía del producto</label><input id="pimage" type="file" accept="image/*">
+<button onclick="addProduct()">Guardar producto</button>
+</div><div class="panel"><h2>Productos</h2><div id="productList"></div></div>
 </section>
-
-<section id="catalog" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <h1>Catálogo general</h1><p>Todos los productos de tus negocios en una sola vista.</p>
- <div class="toolbar no-print"><input id="allSearch" placeholder="Buscar en todos los catálogos..." oninput="renderCatalog()"><button class="btn" onclick="shareAllCatalog()">Compartir</button><button class="btn secondary" onclick="window.print()">Guardar PDF</button></div>
- <div id="allCatalogList" class="grid"></div>
-</section>
-
-<section id="customers" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <div class="section-head"><h1>Clientes</h1><button class="btn" onclick="openCustomerDialog()">+ Nuevo cliente</button></div>
- <div class="toolbar no-print"><input id="customerSearch" placeholder="Buscar cliente..." oninput="renderCustomers()"></div><div id="customerList" class="card"></div>
-</section>
-
-<section id="sales" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <div class="section-head"><h1>Ventas y pedidos</h1><button class="btn" onclick="openOrderDialog(null)">+ Registrar pedido</button></div>
- <div class="toolbar no-print"><select id="salesFilter" onchange="renderSales()"><option value="">Todos los estados</option><option>Pendiente</option><option>Abonado</option><option>Pagado</option><option>Entregado</option><option>Cancelado</option></select><input id="salesSearch" placeholder="Buscar cliente o pedido..." oninput="renderSales()"></div>
- <div id="salesList" class="card"></div>
-</section>
-
-<section id="loans" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <div class="section-head"><h1>Préstamos</h1><button class="btn" onclick="openLoanDialog()">+ Nuevo préstamo</button></div>
- <div class="stats"><div class="stat"><span>Capital prestado</span><b id="loanCapitalSum">$0</b></div><div class="stat"><span>Por cobrar</span><b id="loanBalanceSum">$0</b></div><div class="stat"><span>Recuperado</span><b id="loanPaidSum">$0</b></div><div class="stat"><span>Préstamos activos</span><b id="loanActiveCount">0</b></div></div>
- <div id="loanList" class="card"></div>
-</section>
-
-<section id="expenses" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <div class="section-head"><h1>Gastos</h1><button class="btn" onclick="openExpenseDialog()">+ Registrar gasto</button></div><div id="expenseList" class="card"></div>
-</section>
-
-<section id="reports" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <h1>Informes</h1><p>Resumen calculado con los movimientos registrados.</p>
- <div class="stats"><div class="stat"><span>Total vendido</span><b id="rSales">$0</b></div><div class="stat"><span>Pagos recibidos</span><b id="rPayments">$0</b></div><div class="stat"><span>Gastos</span><b id="rExpenses">$0</b></div><div class="stat"><span>Saldo de préstamos</span><b id="rLoans">$0</b></div></div>
- <div class="card"><h3>Resumen por negocio</h3><div id="businessReport"></div></div>
- <div class="actions no-print"><button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button></div>
-</section>
-
-<section id="settings" class="view">
- <div class="backline no-print"><button class="btn secondary small" onclick="showView('dashboard')">← Inicio</button></div>
- <h1>Configuración y respaldo</h1>
- <div class="card"><h3>Datos y seguridad</h3><p>En esta versión los datos se guardan en el almacenamiento de este navegador y dispositivo.</p><div class="actions"><button class="btn" onclick="exportBackup()">Descargar respaldo</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restaurar respaldo</button><input id="restoreFile" class="hidden" type="file" accept="application/json" onchange="restoreBackup(event)"></div><div class="notice">No borres los datos del navegador ni desinstales la aplicación sin descargar primero un respaldo. La sincronización en la nube con Supabase requiere configurar las credenciales y la base de datos del proyecto.</div></div>
- <div class="card" style="margin-top:14px"><h3>Información de la aplicación</h3><p>NEXO PRO · WAKANDA GLOBAL EMPIRE</p><p>Versión inicial instalable · Sincronización en nube pendiente de conexión.</p></div>
-</section>
-</main>
-
-<dialog id="productDialog"><form method="dialog" id="productForm"><h2>Producto</h2><label>Nombre</label><input id="pName" required><label>Descripción</label><textarea id="pDesc"></textarea><div class="form-grid two"><div><label>Precio de venta ($)</label><input id="pPrice" type="number" min="0" step=".01" required></div><div><label>Costo ($)</label><input id="pCost" type="number" min="0" step=".01" value="0"></div></div><div class="form-grid two"><div><label>Existencias</label><input id="pStock" type="number" min="0" step="1" value="0"></div><div><label>Foto</label><input id="pPhoto" type="file" accept="image/*"></div></div><div class="actions"><button class="btn" type="submit">Guardar</button><button class="btn secondary" type="button" onclick="closeDialog('productDialog')">Cancelar</button></div></form></dialog>
-
-<dialog id="categoryDialog"><form method="dialog" id="categoryForm"><h2>Nuevo negocio</h2><label>Nombre del negocio</label><input id="cName" required placeholder="Ej. Tecnología"><label>Imagen de presentación (opcional)</label><input id="cImage" type="file" accept="image/*"><label>Icono</label><select id="cIcon"><option>◇</option><option>✦</option><option>◆</option><option>▰</option><option>◈</option><option>♛</option><option>🏢</option><option>🛍️</option></select><div class="actions"><button class="btn" type="submit">Crear negocio</button><button class="btn secondary" type="button" onclick="closeDialog('categoryDialog')">Cancelar</button></div></form></dialog>
-
-<dialog id="customerDialog"><form method="dialog" id="customerForm"><h2>Cliente</h2><label>Nombre completo</label><input id="cuName" required><label>Teléfono / WhatsApp</label><input id="cuPhone"><label>Dirección o nota</label><textarea id="cuNote"></textarea><div class="actions"><button class="btn" type="submit">Guardar cliente</button><button class="btn secondary" type="button" onclick="closeDialog('customerDialog')">Cancelar</button></div></form></dialog>
-
-<dialog id="orderDialog"><form method="dialog" id="orderForm"><h2>Registrar pedido / venta</h2><label>Negocio</label><select id="oBusiness"></select><label>Cliente</label><input id="oClient" list="customerNames" required placeholder="Nombre del cliente"><datalist id="customerNames"></datalist><label>Detalle del pedido</label><input id="oDetail" required><div class="form-grid two"><div><label>Total ($)</label><input id="oTotal" type="number" min="0" step=".01" required></div><div><label>Abono inicial ($)</label><input id="oPaid" type="number" min="0" step=".01" value="0"></div></div><label>Estado</label><select id="oStatus"><option>Pendiente</option><option>Abonado</option><option>Pagado</option><option>Entregado</option><option>Cancelado</option></select><label>Fecha de entrega (opcional)</label><input id="oDue" type="date"><div class="actions"><button class="btn" type="submit">Guardar pedido</button><button class="btn secondary" type="button" onclick="closeDialog('orderDialog')">Cancelar</button></div></form></dialog>
-
-<dialog id="loanDialog"><form method="dialog" id="loanForm"><h2>Nuevo préstamo</h2><label>Cliente</label><input id="lClient" required list="customerNames"><label>Capital prestado ($)</label><input id="lCapital" type="number" min="0" step=".01" required><div class="form-grid two"><div><label>Interés (%)</label><input id="lRate" type="number" min="0" step=".01" value="0"></div><div><label>Total a pagar ($)</label><input id="lTotal" type="number" min="0" step=".01" required></div></div><div class="form-grid two"><div><label>Abono inicial ($)</label><input id="lPaid" type="number" min="0" step=".01" value="0"></div><div><label>Fecha de vencimiento</label><input id="lDue" type="date"></div></div><label>Nota / condiciones</label><textarea id="lNote"></textarea><div class="actions"><button class="btn" type="submit">Registrar préstamo</button><button class="btn secondary" type="button" onclick="closeDialog('loanDialog')">Cancelar</button></div></form></dialog>
-
-<dialog id="paymentDialog"><form method="dialog" id="paymentForm"><h2>Registrar abono</h2><div id="paymentContext" class="notice"></div><label>Monto recibido ($)</label><input id="payAmount" type="number" min=".01" step=".01" required><label>Nota</label><input id="payNote" placeholder="Abono, cuota, cancelación..."><div class="actions"><button class="btn" type="submit">Guardar abono</button><button class="btn secondary" type="button" onclick="closeDialog('paymentDialog')">Cancelar</button></div></form></dialog>
-
-<dialog id="expenseDialog"><form method="dialog" id="expenseForm"><h2>Registrar gasto</h2><label>Concepto</label><input id="eName" required><label>Categoría</label><select id="eCategory"><option>Compra de mercancía</option><option>Transporte</option><option>Publicidad</option><option>Servicios</option><option>Personal</option><option>Otros</option></select><label>Monto ($)</label><input id="eAmount" type="number" min=".01" step=".01" required><label>Negocio</label><select id="eBusiness"><option value="">General</option></select><div class="actions"><button class="btn" type="submit">Guardar gasto</button><button class="btn secondary" type="button" onclick="closeDialog('expenseDialog')">Cancelar</button></div></form></dialog>
-
+<section id="all" class="hidden"><div class="topline"><h2>CATÁLOGO GENERAL</h2><button onclick="goHome()">Volver</button></div><div id="allList" class="panel"></div></section>
+</main><footer>NEXO PRO · WAKANDA GLOBAL EMPIRE</footer>
 <script>
-const KEY="NEXO_PRO_WGE_V1";
-const defaults=[["Perfumes","✦"],["Licores","◆"],["Sillones","▰"],["Ropa","◇"],["Calzados","◈"],["Sex Shop","♛"],["Préstamos","$"]];
-const blank=()=>({businesses:defaults.map(([name,icon])=>({id:uid(),name,icon,image:"",products:[]})),customers:[],orders:[],loans:[],expenses:[],payments:[]});
-function uid(){return (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
-let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!Array.isArray(db.businesses))db=blank();
-let activeBusiness=null,editingProduct=null,paymentTarget=null;
-const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat("es-PA",{style:"currency",currency:"USD"}).format(Number(n)||0), today=()=>new Date().toISOString().slice(0,10);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));$("saveState").textContent="GUARDADO EN ESTE DISPOSITIVO"}catch(e){alert("No hay espacio suficiente. Reduce el tamaño de las fotos o descarga un respaldo.");$("saveState").textContent="ERROR AL GUARDAR"}}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");if(id==="dashboard")renderDashboard();if(id==="catalog")renderCatalog();if(id==="customers")renderCustomers();if(id==="sales")renderSales();if(id==="loans")renderLoans();if(id==="expenses")renderExpenses();if(id==="reports")renderReports();window.scrollTo(0,0)}
-function closeDialog(id){$(id).close()}
-function imageRead(file){return new Promise((resolve,reject)=>{if(!file)return resolve("");const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-function renderDashboard(){const sales=db.orders.filter(o=>o.status!=="Cancelado").reduce((s,o)=>s+o.total,0);const receivable=db.loans.reduce((s,l)=>s+Math.max(0,l.total-l.paid),0)+db.orders.reduce((s,o)=>s+Math.max(0,o.total-o.paid),0);$("dashSales").textContent=money(sales);$("dashReceivable").textContent=money(receivable);$("dashExpenses").textContent=money(db.expenses.reduce((s,e)=>s+e.amount,0));$("dashProducts").textContent=db.businesses.reduce((s,b)=>s+b.products.length,0);$("businessGrid").innerHTML=db.businesses.map(b=>`<div class="card business-card" onclick="openBusiness('${b.id}')"><div class="business-icon">${b.image?`<img src="${b.image}" alt="">`:esc(b.icon||"◇")}</div><div><strong>${esc(b.name)}</strong><small>${b.products.length} productos · ${db.orders.filter(o=>o.businessId===b.id).length} pedidos</small></div></div>`).join("")}
-function openCategoryDialog(){$("categoryForm").reset();$("categoryDialog").showModal()}
-$("categoryForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("cName").value.trim();if(!name)return;const image=await imageRead($("cImage").files[0]);db.businesses.push({id:uid(),name,icon:$("cIcon").value,image,products:[]});save();closeDialog("categoryDialog");renderDashboard()});
-function openBusiness(id){activeBusiness=id;const b=getBiz();if(!b)return;showView("business");$("businessTitle").textContent=b.name;$("businessDescription").textContent="Catálogo, pedidos y operaciones de "+b.name;showBizTab("products");renderBizStats()}
-function getBiz(){return db.businesses.find(b=>b.id===activeBusiness)}
-function showBizTab(tab){["products","orders","edit"].forEach(t=>$("biz"+cap(t)+"Tab").classList.toggle("hidden",t!==tab));if(tab==="products")renderBizProducts();if(tab==="orders")renderBizOrders();if(tab==="edit"){$("editBizName").value=getBiz().name}}
-function cap(s){return s[0].toUpperCase()+s.slice(1)}
-function renderBizStats(){const b=getBiz();if(!b)return;$("bizProducts").textContent=b.products.length;$("bizOrders").textContent=db.orders.filter(o=>o.businessId===b.id).length;$("bizSales").textContent=money(db.orders.filter(o=>o.businessId===b.id&&o.status!=="Cancelado").reduce((s,o)=>s+o.total,0));$("bizLow").textContent=b.products.filter(p=>p.stock<=2).length}
-function openProductDialog(){editingProduct=null;$("productForm").reset();$("pCost").value=0;$("pStock").value=0;$("productDialog").showModal()}
-$("productForm").addEventListener("submit",async e=>{e.preventDefault();const b=getBiz();const photo=await imageRead($("pPhoto").files[0]);const p={id:editingProduct||uid(),name:$("pName").value.trim(),description:$("pDesc").value.trim(),price:+$("pPrice").value,cost:+$("pCost").value||0,stock:+$("pStock").value||0,photo};if(editingProduct){const old=b.products.find(x=>x.id===editingProduct);if(!photo)p.photo=old.photo;Object.assign(old,p)}else b.products.push(p);save();closeDialog("productDialog");renderBizProducts();renderBizStats()});
-function editProduct(id){const p=getBiz().products.find(x=>x.id===id);if(!p)return;editingProduct=id;$("pName").value=p.name;$("pDesc").value=p.description;$("pPrice").value=p.price;$("pCost").value=p.cost;$("pStock").value=p.stock;$("pPhoto").value="";$("productDialog").showModal()}
-function deleteProduct(id){if(!confirm("¿Eliminar este producto?"))return;getBiz().products=getBiz().products.filter(p=>p.id!==id);save();renderBizProducts();renderBizStats()}
-function renderBizProducts(){const b=getBiz();if(!b)return;const q=($("productSearch").value||"").toLowerCase();let list=b.products.filter(p=>(p.name+" "+p.description).toLowerCase().includes(q));const sort=$("productSort").value;list.sort((a,b)=>sort==="price"?a.price-b.price:sort==="stock"?a.stock-b.stock:a.name.localeCompare(b.name));$("bizProductList").innerHTML=list.length?list.map(p=>`<div class="item">${p.photo?`<img class="thumb" src="${p.photo}">`:`<div class="thumb" style="display:grid;place-items:center;color:var(--gold)">◇</div>`}<div class="item-main"><b>${esc(p.name)}</b><div class="muted">${esc(p.description)}</div><span class="amount">${money(p.price)}</span> <span class="tag">Stock: ${p.stock}</span></div><div class="no-print"><button class="btn small secondary" onclick="editProduct('${p.id}')">Editar</button><button class="btn small danger" onclick="deleteProduct('${p.id}')">×</button></div></div>`).join(""):'<div class="empty">Todavía no hay productos en este catálogo.</div>'}
-$("editBizImage").addEventListener("change",()=>{});
-async function saveBusinessEdit(){const b=getBiz();const file=$("editBizImage").files[0];b.name=$("editBizName").value.trim()||b.name;if(file)b.image=await imageRead(file);save();$("businessTitle").textContent=b.name;renderDashboard();alert("Negocio actualizado")}
-function deleteBusiness(){const b=getBiz();if(!confirm("Se eliminará el negocio y sus productos. Los pedidos asociados quedarán sin módulo. ¿Continuar?"))return;db.businesses=db.businesses.filter(x=>x.id!==b.id);save();showView("dashboard")}
-function openCustomerDialog(){$("customerForm").reset();$("customerDialog").showModal()}
-$("customerForm").addEventListener("submit",e=>{e.preventDefault();db.customers.push({id:uid(),name:$("cuName").value.trim(),phone:$("cuPhone").value.trim(),note:$("cuNote").value.trim()});save();closeDialog("customerDialog");renderCustomers()});
-function renderCustomers(){const q=($("customerSearch").value||"").toLowerCase();const arr=db.customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(q));$("customerList").innerHTML=arr.length?arr.map(c=>`<div class="item"><div class="item-main"><b>${esc(c.name)}</b><div class="muted">${esc(c.phone)} ${esc(c.note)}</div></div><button class="btn small danger" onclick="deleteCustomer('${c.id}')">Eliminar</button></div>`).join(""):'<div class="empty">No hay clientes registrados.</div>'}
-function deleteCustomer(id){if(!confirm("¿Eliminar cliente?"))return;db.customers=db.customers.filter(c=>c.id!==id);save();renderCustomers()}
-function fillSelects(){const opts=db.businesses.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("");$("oBusiness").innerHTML=opts;$("eBusiness").innerHTML='<option value="">General</option>'+opts;$("customerNames").innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join("")}
-function openOrderDialog(businessId){fillSelects();$("orderForm").reset();$("oPaid").value=0;if(businessId)$("oBusiness").value=businessId;$("orderDialog").showModal()}
-$("orderForm").addEventListener("submit",e=>{e.preventDefault();const total=+$("oTotal").value,paid=+$("oPaid").value;if(paid>total){alert("El abono no puede superar el total.");return}const order={id:uid(),businessId:$("oBusiness").value,client:$("oClient").value.trim(),detail:$("oDetail").value.trim(),total,paid,status:$("oStatus").value,due:$("oDue").value,date:today()};db.orders.push(order);if(paid>0)db.payments.push({id:uid(),type:"venta",refId:order.id,client:order.client,amount:paid,date:today(),note:"Abono inicial"});save();closeDialog("orderDialog");renderSales();renderDashboard();if(activeBusiness===order.businessId)renderBizOrders()});
-function statusTag(s){const cls=s==="Pagado"||s==="Entregado"?"good":s==="Cancelado"?"bad":"warn";return `<span class="tag ${cls}">${esc(s)}</span>`}
-function renderSales(){const q=($("salesSearch").value||"").toLowerCase(),f=$("salesFilter").value;const arr=db.orders.filter(o=>(!f||o.status===f)&&(o.client+" "+o.detail).toLowerCase().includes(q));$("salesList").innerHTML=arr.length?arr.slice().reverse().map(o=>orderHTML(o)).join(""):'<div class="empty">No hay pedidos registrados.</div>'}
-function renderBizOrders(){const arr=db.orders.filter(o=>o.businessId===activeBusiness);$("bizOrderList").innerHTML=arr.length?arr.slice().reverse().map(o=>orderHTML(o)).join(""):'<div class="empty">No hay pedidos para este negocio.</div>'}
-function orderHTML(o){const b=db.businesses.find(x=>x.id===o.businessId);return `<div class="item"><div class="item-main"><b>${esc(o.client)} · ${money(o.total)}</b><div class="muted">${esc(b?.name||"Negocio eliminado")} · ${esc(o.detail)} · ${o.date}</div>${statusTag(o.status)} <span class="tag">Abonado ${money(o.paid)}</span><span class="tag">Saldo ${money(o.total-o.paid)}</span></div><div class="no-print"><button class="btn small" onclick="addPayment('order','${o.id}')">Abono</button><button class="btn small secondary" onclick="receipt('order','${o.id}')">Recibo</button></div></div>`}
-function openLoanDialog(){$("loanForm").reset();$("lRate").value=0;$("lPaid").value=0;$("loanDialog").showModal()}
-$("loanForm").addEventListener("submit",e=>{e.preventDefault();const capital=+$("lCapital").value,total=+$("lTotal").value,paid=+$("lPaid").value;if(total<capital||paid>total){alert("Revisa el total y el abono inicial.");return}const l={id:uid(),client:$("lClient").value.trim(),capital,rate:+$("lRate").value||0,total,paid,due:$("lDue").value,note:$("lNote").value.trim(),date:today()};db.loans.push(l);if(paid>0)db.payments.push({id:uid(),type:"prestamo",refId:l.id,client:l.client,amount:paid,date:today(),note:"Abono inicial"});save();closeDialog("loanDialog");renderLoans();renderDashboard()});
-function renderLoans(){const capital=db.loans.reduce((s,l)=>s+l.capital,0),paid=db.loans.reduce((s,l)=>s+l.paid,0),bal=db.loans.reduce((s,l)=>s+Math.max(0,l.total-l.paid),0);$("loanCapitalSum").textContent=money(capital);$("loanBalanceSum").textContent=money(bal);$("loanPaidSum").textContent=money(paid);$("loanActiveCount").textContent=db.loans.filter(l=>l.total>l.paid).length;$("loanList").innerHTML=db.loans.length?db.loans.slice().reverse().map(l=>`<div class="item"><div class="item-main"><b>${esc(l.client)}</b><div class="muted">Capital ${money(l.capital)} · Total ${money(l.total)} · Interés ${l.rate}%</div><div class="muted">Fecha ${l.date} · Vence ${l.due||"No indicado"}</div><span class="tag">Abonado ${money(l.paid)}</span><span class="tag ${l.total-l.paid<=0?"good":"warn"}">Saldo ${money(l.total-l.paid)}</span></div><div class="no-print"><button class="btn small" onclick="addPayment('loan','${l.id}')">Abonar</button><button class="btn small secondary" onclick="receipt('loan','${l.id}')">Recibo</button></div></div>`).join(""):'<div class="empty">No hay préstamos registrados.</div>'}
-function addPayment(type,id){paymentTarget={type,id};const obj=type==="loan"?db.loans.find(x=>x.id===id):db.orders.find(x=>x.id===id);const balance=obj.total-obj.paid;if(balance<=0){alert("Esta cuenta ya está pagada.");return}$("paymentContext").textContent=`${obj.client} · Saldo pendiente ${money(balance)}`;$("payAmount").value="";$("payAmount").max=balance;$("payNote").value="";$("paymentDialog").showModal()}
-$("paymentForm").addEventListener("submit",e=>{e.preventDefault();const amount=+$("payAmount").value;const obj=paymentTarget.type==="loan"?db.loans.find(x=>x.id===paymentTarget.id):db.orders.find(x=>x.id===paymentTarget.id);if(!amount||amount>obj.total-obj.paid){alert("El monto no puede superar el saldo.");return}obj.paid+=amount;if(obj.paid>=obj.total&&paymentTarget.type==="order")obj.status="Pagado";db.payments.push({id:uid(),type:paymentTarget.type,refId:obj.id,client:obj.client,amount,date:today(),note:$("payNote").value.trim()});save();closeDialog("paymentDialog");if(paymentTarget.type==="loan")renderLoans();else renderSales();renderDashboard();if(confirm("Abono guardado. ¿Deseas imprimir el comprobante?"))receipt(paymentTarget.type,paymentTarget.id)});
-function receipt(type,id){const obj=type==="loan"?db.loans.find(x=>x.id===id):db.orders.find(x=>x.id===id);const payments=db.payments.filter(p=>p.type===type&&p.refId===id);const last=payments[payments.length-1];const html=`<html><head><title>Comprobante NEXO PRO</title><style>body{font:16px Arial;padding:30px;color:#222}h1{color:#80683f}hr{border:0;border-top:1px solid #bbb}small{color:#666}</style></head><body><h1>NEXO PRO</h1><b>WAKANDA GLOBAL EMPIRE</b><hr><h2>Comprobante de ${type==="loan"?"abono de préstamo":"venta / pedido"}</h2><p>Fecha: ${today()}</p><p>Cliente: ${esc(obj.client)}</p><p>Referencia: ${esc(obj.detail||"Préstamo")}</p><p>Total: ${money(obj.total)}</p><p>Abonado acumulado: ${money(obj.paid)}</p><p><b>Saldo pendiente: ${money(obj.total-obj.paid)}</b></p>${last?`<hr><p>Último abono: ${money(last.amount)} · ${last.date}</p>`:""}<hr><small>Comprobante generado por NEXO PRO</small><script>window.print()<\/script></body></html>`;const w=window.open("","_blank");if(!w){alert("Permite las ventanas emergentes para imprimir el comprobante.");return}w.document.write(html);w.document.close()}
-function openExpenseDialog(){fillSelects();$("expenseForm").reset();$("expenseDialog").showModal()}
-$("expenseForm").addEventListener("submit",e=>{e.preventDefault();db.expenses.push({id:uid(),name:$("eName").value.trim(),category:$("eCategory").value,amount:+$("eAmount").value,businessId:$("eBusiness").value,date:today()});save();closeDialog("expenseDialog");renderExpenses();renderDashboard()});
-function renderExpenses(){$("expenseList").innerHTML=db.expenses.length?db.expenses.slice().reverse().map(x=>`<div class="item"><div class="item-main"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)} · ${x.date}</div></div><span class="amount">${money(x.amount)}</span><button class="btn small danger" onclick="deleteExpense('${x.id}')">×</button></div>`).join(""):'<div class="empty">No hay gastos registrados.</div>'}
-function deleteExpense(id){if(!confirm("¿Eliminar gasto?"))return;db.expenses=db.expenses.filter(x=>x.id!==id);save();renderExpenses();renderDashboard()}
-function renderCatalog(){const q=($("allSearch").value||"").toLowerCase();const arr=db.businesses.flatMap(b=>b.products.map(p=>({...p,business:b.name}))).filter(p=>(p.name+" "+p.description+" "+p.business).toLowerCase().includes(q));$("allCatalogList").innerHTML=arr.length?arr.map(p=>`<div class="card">${p.photo?`<img src="${p.photo}" style="width:100%;height:140px;object-fit:cover;border-radius:10px">`:""}<div class="eyebrow" style="margin-top:10px">${esc(p.business)}</div><h3 style="margin-top:6px">${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="amount">${money(p.price)}</div></div>`).join(""):'<div class="empty">No hay productos para mostrar.</div>'}
-function shareText(products){return "NEXO PRO · WAKANDA GLOBAL EMPIRE\n"+products.map(p=>`${p.business} — ${p.name}: ${money(p.price)}${p.description?"\n"+p.description:""}`).join("\n\n")}
-function shareAllCatalog(){const products=db.businesses.flatMap(b=>b.products.map(p=>({...p,business:b.name})));shareText(products)}
-function shareBusinessCatalog(){const b=getBiz();shareText(b.products.map(p=>({...p,business:b.name})))}
-async function shareText(products){const text= "NEXO PRO · WAKANDA GLOBAL EMPIRE\n"+products.map(p=>`${p.business} — ${p.name}: ${money(p.price)}${p.description?"\n"+p.description:""}`).join("\n\n");if(!products.length){alert("No hay productos en el catálogo.");return}if(navigator.share){try{await navigator.share({title:"Catálogo NEXO PRO",text})}catch(e){}}else{try{await navigator.clipboard.writeText(text);alert("Catálogo copiado. Puedes pegarlo en WhatsApp.")}catch(e){prompt("Copia el catálogo:",text)}}}
-function renderReports(){const sales=db.orders.filter(o=>o.status!=="Cancelado").reduce((s,o)=>s+o.total,0),payments=db.payments.reduce((s,p)=>s+p.amount,0),expenses=db.expenses.reduce((s,e)=>s+e.amount,0),loans=db.loans.reduce((s,l)=>s+Math.max(0,l.total-l.paid),0);$("rSales").textContent=money(sales);$("rPayments").textContent=money(payments);$("rExpenses").textContent=money(expenses);$("rLoans").textContent=money(loans);$("businessReport").innerHTML=db.businesses.map(b=>`<div class="item"><div class="item-main"><b>${esc(b.name)}</b><div class="muted">${b.products.length} productos · ${db.orders.filter(o=>o.businessId===b.id).length} pedidos</div></div><span class="amount">${money(db.orders.filter(o=>o.businessId===b.id&&o.status!=="Cancelado").reduce((s,o)=>s+o.total,0))}</span></div>`).join("")}
-function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="NEXO-PRO-respaldo-"+today()+".json";a.click();URL.revokeObjectURL(a.href)}
-function restoreBackup(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!Array.isArray(parsed.businesses))throw Error();if(!confirm("Esto reemplazará los datos actuales. ¿Continuar?"))return;db=parsed;save();location.reload()}catch(err){alert("El archivo no es un respaldo válido de NEXO PRO.")}};r.readAsText(file)}
-function init(){fillSelects();renderDashboard()}
-init();
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script>
-</body>
-</html>
+const defaults=[
+["Perfumes","assets/perfumes.jpg"],["Licores","assets/licores.jpg"],["Sillones","assets/sillones.jpg"],
+["Ropa","assets/ropa.jpg"],["Calzados","assets/calzados.jpg"],["Sex Shop","assets/sex-shop.jpg"],["Préstamos","assets/prestamos.jpg"]
+];
+let data=JSON.parse(localStorage.getItem("nexoData")||"null")||defaults.map(([name,image])=>({name,image,products:[]}));
+let active=0;
+function save(){localStorage.setItem("nexoData",JSON.stringify(data))}
+function render(){document.getElementById("businessGrid").innerHTML=data.map((b,i)=>`<button class="biz" onclick="openBiz(${i})"><img src="${b.image}" alt="${b.name}"><span>${b.name.toUpperCase()}</span></button>`).join("")}
+function openBiz(i){active=i;document.getElementById("home").classList.add("hidden");document.getElementById("all").classList.add("hidden");document.getElementById("detail").classList.remove("hidden");document.getElementById("businessTitle").textContent=data[i].name.toUpperCase();renderProducts()}
+function goHome(){document.getElementById("detail").classList.add("hidden");document.getElementById("all").classList.add("hidden");document.getElementById("home").classList.remove("hidden")}
+function renderProducts(){let p=data[active].products;document.getElementById("productList").innerHTML=p.length?p.map((x,i)=>`<div class="item"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.desc||"")} · Stock: ${x.stock||0}</div></div><b>$${Number(x.price).toFixed(2)}</b><button onclick="delProduct(${i})">Eliminar</button></div>`).join(""):"<p class='muted'>Todavía no hay productos en este catálogo.</p>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addProduct(){let name=pname.value.trim(),price=Number(pprice.value);if(!name||!Number.isFinite(price)||price<0){alert("Escribe un nombre y un precio válido.");return}let f=pimage.files[0];let add=image=>{data[active].products.push({name,price,stock:pstock.value,desc:pdesc.value,image});save();pname.value=pprice.value=pstock.value=pdesc.value="";pimage.value="";renderProducts()};if(f){let r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(f)}else add("")}
+function delProduct(i){if(confirm("¿Eliminar este producto?")){data[active].products.splice(i,1);save();renderProducts()}}
+function showAll(){document.getElementById("home").classList.add("hidden");document.getElementById("detail").classList.add("hidden");document.getElementById("all").classList.remove("hidden");let out=[];data.forEach(b=>b.products.forEach(p=>out.push(`<div class="item"><span><b>${esc(p.name)}</b><div class="muted">${esc(b.name)}</div></span><b>$${Number(p.price).toFixed(2)}</b></div>`)));document.getElementById("allList").innerHTML=out.length?out.join(""):"<p class='muted'>Aún no hay productos registrados.</p>"}
+function newBusiness(){let name=prompt("Nombre del nuevo negocio:");if(!name||!name.trim())return;data.push({name:name.trim(),image:"assets/perfumes.jpg",products:[]});save();render()}
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
