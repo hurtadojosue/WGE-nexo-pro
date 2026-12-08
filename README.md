@@ -1,9 +1,4 @@
 # NEXO PRO – WAKANDA GLOBAL EMPIRE
-
-Versión inicial visual con imágenes ilustrativas para Perfumes, Licores, Sillones, Ropa, Calzados, Sex Shop y Préstamos.
-
-## Publicación
-Sube el contenido de esta carpeta a la raíz del repositorio GitHub y configura GitHub Pages para la rama principal y carpeta /(root).
-
-## Nota
-Esta versión es una base PWA local. Los productos se guardan en el almacenamiento del navegador. Aún no incluye sincronización Supabase, usuarios, nube ni módulos completos de ventas, pedidos, préstamos y reportes. No es una versión final de producción.
+Versión con secciones horizontales deslizables. Cada negocio abre su propio catálogo y módulo de pedidos/ventas. Permite crear, editar y eliminar productos y ventas; registrar cliente, producto, total, abono, saldo, estado, nota y foto del producto desde galería o cámara.
+Los datos se guardan localmente en el navegador. Esta versión aún no incluye sincronización Supabase/nube ni multiusuario. Las fotos se comprimen antes de guardarse.
+Para publicar: subir el contenido de esta carpeta a la raíz del repositorio y configurar GitHub Pages con la rama principal y /(root).
